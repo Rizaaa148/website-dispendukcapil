@@ -1,18 +1,221 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Layanan Dispendukcapil</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef3f8;--kartu:#fff;--teks:#102a43;--redup:#526d82;--garis:#c9d8e6;--utama:#0b63a5;--atas:#fff;color-scheme:light}
-:root[data-tema=gelap]{--bg:#0c1824;--kartu:#142536;--teks:#e6eff7;--redup:#9bb3c8;--garis:#2a425a;--utama:#63b3ed;--atas:#08121c;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--teks);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
-header{display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--atas);border-bottom:4px solid var(--utama)}header b{flex:1}
-main{max-width:860px;margin:auto;padding:16px}h1{font-size:28px;line-height:1.25;font-weight:800}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:16px;margin:12px 0}
-input,select,button{font:inherit;color:var(--teks);background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:9px 12px}
-label{display:block;margin:10px 0}label input{display:block;width:100%}
-button{cursor:pointer;font-weight:600}.aktif{background:var(--utama);border-color:var(--utama);color:var(--bg)}
-nav{display:flex;gap:8px;flex-wrap:wrap}.redup{color:var(--redup)}.gulir{overflow-x:auto}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--garis)}summary{cursor:pointer}
-</style></head><body>
-<header><b>Dispendukcapil</b><button id="tema"></button><button id="keluar" hidden>Keluar</button></header>
-<main id="isi"></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <title>Layanan Dispendukcapil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f6fa;
+      --kartu: #ffffff;
+      --teks: #172b45;
+      --redup: #657991;
+      --garis: #dce5ee;
+      --utama: #167d83;
+      --utama-hover: #116a70;
+      --atas: #ffffff;
+      --lembut: #e8f3f3;
+      --bayang: 0 8px 26px rgba(25, 48, 75, .07);
+      --radius: 16px;
+    }
+    :root[data-tema="gelap"] {
+      color-scheme: dark;
+      --bg: #101b2b;
+      --kartu: #1a2a40;
+      --teks: #edf4fb;
+      --redup: #a8bacd;
+      --garis: #30445c;
+      --utama: #69c8bd;
+      --utama-hover: #82d8ce;
+      --atas: #142238;
+      --lembut: #203d49;
+      --bayang: 0 8px 28px rgba(0, 0, 0, .18);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--teks);
+      font: 15px/1.65 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background .2s ease, color .2s ease;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 68px;
+      padding: 12px max(18px, calc((100vw - 1120px) / 2));
+      background: var(--atas);
+      border-bottom: 1px solid var(--garis);
+      box-shadow: 0 3px 14px rgba(20, 45, 78, .04);
+    }
+    header b {
+      flex: 1;
+      color: var(--teks);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+    }
+    header button { flex-shrink: 0; }
+    main { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 26px 0 48px; }
+    h1, h2, h3 { color: var(--teks); line-height: 1.3; letter-spacing: -.35px; }
+    h1 { margin: 8px 0 16px; font-size: clamp(25px, 4vw, 32px); font-weight: 800; }
+    h2 { font-size: 21px; }
+    h3 { font-size: 17px; }
+    p { margin-top: 6px; }
+    .kartu {
+      margin: 14px 0;
+      padding: 20px;
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      box-shadow: var(--bayang);
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    input, select, textarea, button {
+      max-width: 100%;
+      font: inherit;
+      color: var(--teks);
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    input, select, textarea { width: 100%; }
+    label { display: block; margin: 12px 0; color: var(--redup); font-weight: 600; }
+    label input, label select, label textarea { display: block; margin-top: 5px; color: var(--teks); }
+    input:focus, select:focus, textarea:focus, button:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--utama) 24%, transparent);
+      outline-offset: 1px;
+      border-color: var(--utama);
+    }
+    button { width: auto; cursor: pointer; font-weight: 700; transition: .18s ease; }
+    button:hover { border-color: var(--utama); transform: translateY(-1px); }
+    button.aktif, .aktif {
+      background: var(--utama);
+      border-color: var(--utama);
+      color: #fff;
+    }
+    :root[data-tema="gelap"] button.aktif,
+    :root[data-tema="gelap"] .aktif { color: #10232b; }
+    nav { display: flex; gap: 9px; flex-wrap: wrap; }
+    nav button { border-radius: 999px; }
+    .redup { color: var(--redup); }
+    .gulir { overflow-x: auto; border: 1px solid var(--garis); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--kartu); }
+    td, th { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--garis); }
+    th { color: var(--redup); background: var(--lembut); font-size: 13px; font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    a { color: var(--utama); }
+    .info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: min(100% - 32px, 1040px);
+      margin: 20px auto 0;
+      padding: 15px 18px;
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      box-shadow: var(--bayang);
+    }
+    .waktu { display: flex; flex-direction: column; }
+    .jam { font-size: clamp(22px, 4vw, 28px); line-height: 1.25; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+    .tanggal, .cuaca-keterangan { color: var(--redup); font-size: 12px; }
+    .cuaca { display: flex; align-items: center; gap: 10px; text-align: right; }
+    .cuaca-ikon { font-size: 27px; }
+    .suhu { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) {
+      header { min-height: 60px; padding: 10px 14px; }
+      header b { font-size: 16px; }
+      main { padding-top: 18px; }
+      .info-bar { padding: 12px 14px; }
+      .kartu { padding: 16px; border-radius: 14px; }
+      td, th { padding: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <b>Dispendukcapil</b>
+    <button id="tema" type="button" aria-label="Ganti mode tampilan"></button>
+    <button id="keluar" type="button" hidden>Keluar</button>
+  </header>
+
+  <section class="info-bar" aria-label="Informasi waktu dan cuaca">
+    <div class="waktu">
+      <span class="jam" id="jam-digital">--:--:--</span>
+      <span class="tanggal" id="tanggal-digital">Memuat tanggal...</span>
+    </div>
+    <div class="cuaca" aria-live="polite">
+      <span class="cuaca-ikon" id="cuaca-ikon">🌤️</span>
+      <div>
+        <div class="suhu" id="suhu">Memuat...</div>
+        <div class="cuaca-keterangan" id="cuaca-keterangan">Cuaca Surabaya</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="isi"></main>
+
+  <script>
+    // Jam dan tanggal lokal Indonesia
+    function perbaruiWaktu() {
+      const sekarang = new Date();
+      document.getElementById('jam-digital').textContent = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(sekarang);
+      document.getElementById('tanggal-digital').textContent = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(sekarang);
+    }
+    perbaruiWaktu();
+    setInterval(perbaruiWaktu, 1000);
+
+    // Cuaca saat ini untuk Surabaya dari Open-Meteo (tanpa API key)
+    async function muatCuaca() {
+      const suhu = document.getElementById('suhu');
+      const keterangan = document.getElementById('cuaca-keterangan');
+      const ikon = document.getElementById('cuaca-ikon');
+      const kondisi = {
+        0: ['Cerah', '☀️'], 1: ['Cerah berawan', '🌤️'], 2: ['Berawan sebagian', '⛅'],
+        3: ['Berawan', '☁️'], 45: ['Berkabut', '🌫️'], 48: ['Kabut tebal', '🌫️'],
+        51: ['Gerimis ringan', '🌦️'], 53: ['Gerimis', '🌦️'], 55: ['Gerimis lebat', '🌧️'],
+        61: ['Hujan ringan', '🌦️'], 63: ['Hujan', '🌧️'], 65: ['Hujan lebat', '🌧️'],
+        80: ['Hujan lokal', '🌦️'], 81: ['Hujan lokal', '🌧️'], 82: ['Hujan lebat lokal', '🌧️'],
+        95: ['Badai petir', '⛈️'], 96: ['Hujan petir', '⛈️'], 99: ['Hujan petir lebat', '⛈️']
+      };
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-7.2575&longitude=112.7521&current=temperature_2m,weather_code&timezone=Asia%2FJakarta';
+        const respons = await fetch(url);
+        if (!respons.ok) throw new Error('Cuaca tidak tersedia');
+        const data = await respons.json();
+        const cuaca = kondisi[data.current.weather_code] || ['Kondisi cuaca', '🌡️'];
+        suhu.textContent = `${Math.round(data.current.temperature_2m)}°C`;
+        keterangan.textContent = `${cuaca[0]} · Surabaya`;
+        ikon.textContent = cuaca[1];
+      } catch (error) {
+        suhu.textContent = '--°C';
+        keterangan.textContent = 'Cuaca belum tersedia';
+      }
+    }
+    muatCuaca();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
