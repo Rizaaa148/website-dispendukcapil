@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
-import awal from '../data.mjs';
-import { ubahStatus, setujuiFinal, terbitkan } from '../mysql.mjs';
+import awal from './data.mjs';
+import { ubahStatus, setujuiFinal, terbitkan } from './mysql.mjs';
 
 let db;
 
