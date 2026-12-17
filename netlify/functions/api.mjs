@@ -1,10 +1,10 @@
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
-import awal from '../../data.mjs';
+import awal from './data.mjs';
 import {
   STATUS_PERMOHONAN, buatPermohonan, persyaratanUntuk, berkasLengkap,
   periksaBerkas, verifikasiFinal, terbitkan, ubahStatus
-} from '../../mysql.mjs';
+} from './mysql.mjs';
 
 export const config = {
   path: '/api',
