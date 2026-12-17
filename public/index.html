@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145b91">
+  <meta name="description" content="Sistem Informasi Administrasi Kependudukan Dispendukcapil">
+  <title>Layanan Dispendukcapil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f6fb;
+      --surface: #fff;
+      --surface-soft: #f7fafd;
+      --text: #152d45;
+      --muted: #647b91;
+      --line: #dce6ef;
+      --primary: #145b91;
+      --primary-dark: #0d4776;
+      --primary-soft: #e6f1fa;
+      --teal: #147f83;
+      --danger: #a83c3c;
+      --danger-soft: #fff0ef;
+      --success: #23734a;
+      --success-soft: #eaf7ef;
+      --warning: #936117;
+      --warning-soft: #fff6e5;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(20, 55, 85, .06);
+    }
+    :root[data-tema="gelap"] {
+      color-scheme: dark;
+      --bg: #101b28;
+      --surface: #192b3d;
+      --surface-soft: #20354a;
+      --text: #edf4fa;
+      --muted: #a9bdce;
+      --line: #334b61;
+      --primary: #79bce9;
+      --primary-dark: #a2d2f2;
+      --primary-soft: #243f56;
+      --teal: #70d0c8;
+      --danger: #ff9b97;
+      --danger-soft: #482c31;
+      --success: #8ed9a9;
+      --success-soft: #203d32;
+      --warning: #f1c16c;
+      --warning-soft: #483b25;
+      --shadow: 0 8px 28px rgba(0, 0, 0, .16);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body { min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); font: 14px/1.65 'Plus Jakarta Sans', system-ui, sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px max(18px, calc((100vw - 1120px) / 2)); background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 3px 14px rgba(20, 45, 78, .035); }
+    .brand { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--primary); color: white; font-weight: 800; font-size: 17px; }
+    .brand-name { font-weight: 800; font-size: 16px; line-height: 1.25; }
+    .brand-sub { color: var(--muted); font-size: 11px; }
+    .topbar button, button { border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; background: var(--surface); color: var(--text); font-weight: 700; transition: .15s ease; }
+    button:hover { border-color: var(--primary); transform: translateY(-1px); }
+    button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .utama, button.aktif { background: var(--primary); color: white; border-color: var(--primary); }
+    .utama:hover, button.aktif:hover { background: var(--primary-dark); }
+    .sekunder { background: var(--surface-soft); }
+    .lebar { width: 100%; margin-top: 12px; }
+    main { width: min(100% - 32px, 1120px); margin: 0 auto; padding: 28px 0 52px; }
+    h1, h2, h3, h4 { margin: 0 0 10px; line-height: 1.3; letter-spacing: -.25px; }
+    h1 { font-size: clamp(25px, 4vw, 33px); font-weight: 800; }
+    h2 { font-size: 19px; }
+    h3 { font-size: 16px; }
+    h4 { font-size: 14px; }
+    p { margin: 6px 0 12px; }
+    .muted, .hint, small { color: var(--muted); }
+    .eyebrow { display: inline-block; margin-bottom: 7px; color: var(--primary); font-size: 10px; font-weight: 800; letter-spacing: .11em; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 4px 0 22px; }
+    .page-head p { max-width: 680px; color: var(--muted); }
+    .main-nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px; margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+    .main-nav button { border-radius: 9px; padding: 9px 14px; }
+    .kartu { margin: 13px 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    label { display: block; margin: 11px 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+    input, select, textarea { width: 100%; margin-top: 5px; padding: 10px 12px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent); }
+    input[type="checkbox"] { width: auto; margin: 0 7px 0 0; accent-color: var(--primary); }
+    input[type="file"] { padding: 8px; font-size: 12px; }
+    textarea { min-height: 68px; resize: vertical; }
+    .halaman-login .topbar { display: none; }
+    .halaman-login main { width: min(100% - 84px, 1120px); padding-top: 8vh; }
+    .login-layout { display: grid; grid-template-columns: 1.2fr .9fr; gap: 66px; align-items: center; max-width: 1120px; margin: 0 auto; }
+    .login-card { padding: 34px; border-radius: 24px; }
+    .login-intro { padding: 15px 8px; }
+    .login-intro h1 { max-width: 500px; font-size: clamp(34px, 6vw, 48px); }
+    .login-intro p { max-width: 540px; color: var(--muted); font-size: 16px; }
+    .login-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+    .login-points span { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; font-size: 12px; }
+    .login-card h2 { margin-top: 18px; }
+    .switch-login { display: flex; gap: 7px; padding: 4px; border-radius: 12px; background: var(--surface-soft); }
+    .switch-login button { flex: 1; border: 0; background: transparent; }
+    .pesan { min-height: 22px; color: var(--muted); font-size: 12px; }
+    .grid-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 10px 0 16px; }
+    .stat-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+    .stat-card span { display: block; color: var(--muted); font-size: 12px; }
+    .stat-card strong { display: block; margin-top: 4px; font-size: 27px; font-weight: 800; }
+    .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .profile-grid div { padding: 12px; border-radius: 10px; background: var(--surface-soft); }
+    .profile-grid small, .profile-grid strong { display: block; }
+    .profile-grid strong { overflow-wrap: anywhere; margin-top: 4px; }
+    .step-flow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .step-flow span { padding: 8px 11px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12px; }
+    .step-flow b { color: var(--muted); }
+    .grid-stats + .kartu { margin-top: 16px; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card-top h2, .card-top h3 { margin-bottom: 4px; }
+    .card-top input { min-width: 200px; }
+    .meta { color: var(--muted); font-size: 11px; }
+    .service-card { border-left: 4px solid var(--primary); }
+    .service-card details { margin: 12px 0; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+    .subform, .subsection { margin: 15px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+    .subform h3, .subsection h4 { margin-bottom: 9px; }
+    .file-field { padding: 11px; margin: 8px 0; border: 1px dashed var(--line); border-radius: 10px; background: var(--surface); }
+    .file-field small { display: block; font-weight: 500; }
+    .wajib { display: inline-block; color: var(--warning); font-size: 10px; }
+    .requirement-row, .file-review, .check-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .file-review:last-child, .requirement-row:last-child { border-bottom: 0; }
+    .file-review small { display: block; margin: 3px 0; }
+    .file-actions { display: grid; grid-template-columns: auto; gap: 6px; width: min(100%, 220px); }
+    .file-actions input, .file-actions select { margin: 0; font-size: 11px; }
+    .file-actions button { padding: 7px 10px; font-size: 11px; }
+    .status { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .status-selesai, .status-diterbitkan, .status-aktif, .status-lengkap, .status-dicetak { background: var(--success-soft); color: var(--success); }
+    .status-ditolak, .status-meninggal { background: var(--danger-soft); color: var(--danger); }
+    .status-perlu_perbaikan, .status-menunggu_verifikasi, .status-menunggu_pemeriksaan { background: var(--warning-soft); color: var(--warning); }
+    .history-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .history-row small { display: block; }
+    .history-row p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .button-row, .inline-form { display: flex; align-items: flex-end; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+    .inline-form label { flex: 1; min-width: 150px; margin: 0; }
+    .inline-form button { margin-bottom: 0; }
+    .notice { padding: 12px 14px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); }
+    .notice.success { background: var(--success-soft); color: var(--success); }
+    .notice.warning { background: var(--warning-soft); color: var(--warning); }
+    .notice.error { background: var(--danger-soft); color: var(--danger); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 620px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); background: var(--surface-soft); font-size: 11px; white-space: nowrap; }
+    td { font-size: 12px; }
+    tr:last-child td { border-bottom: 0; }
+    td button { padding: 6px 9px; font-size: 11px; }
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .check-row label { margin: 3px 0; color: var(--text); }
+    .fix-form { padding-top: 8px; }
+    @media (max-width: 760px) {
+      .halaman-login main { width: min(100% - 32px, 560px); padding-top: 2vh; }
+      .login-layout { grid-template-columns: 1fr; gap: 5px; margin: 2vh auto; }
+      .login-card { padding: 22px; }
+      .login-intro { padding: 6px 2px; }
+      .login-intro h1 { font-size: 34px; }
+      .login-points { margin-top: 16px; }
+      .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (max-width: 520px) {
+      .topbar { min-height: 60px; padding: 9px 12px; }
+      .brand-sub { font-size: 10px; }
+      .topbar button { padding: 8px 9px; font-size: 11px; }
+      main { width: min(100% - 22px, 1120px); padding-top: 18px; }
+      .kartu { padding: 15px; border-radius: 13px; }
+      .main-nav { gap: 6px; padding: 6px; }
+      .main-nav button { padding: 8px 10px; font-size: 11px; }
+      .profile-grid { grid-template-columns: 1fr; gap: 8px; }
+      .step-flow { align-items: stretch; flex-direction: column; }
+      .step-flow b { display: none; }
+      .file-review { align-items: stretch; flex-direction: column; }
+      .file-actions { width: 100%; }
+      .card-top { flex-direction: column; }
+      .card-top input { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">D</span><div><div class="brand-name">Dispendukcapil</div><div class="brand-sub">Sistem Informasi Administrasi Kependudukan</div></div></div>
+    <button id="tema" type="button" aria-label="Ganti tema">Mode gelap</button>
+    <button id="keluar" type="button" hidden>Keluar</button>
+  </header>
+  <main id="isi" aria-live="polite"></main>
+  <script src="app.js" defer></script>
+</body>
+</html>
