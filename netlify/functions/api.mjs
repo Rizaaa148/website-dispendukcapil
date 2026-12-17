@@ -2,7 +2,6 @@ import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import awal from './data.mjs';
 import { ubahStatus, setujuiFinal, terbitkan } from './mysql.mjs';
-
 let db;
 
 export const config = { path: '/api', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
